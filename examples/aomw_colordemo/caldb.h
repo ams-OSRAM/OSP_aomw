@@ -1,6 +1,6 @@
 // aomw_caldb.h - calibration data base
 /*****************************************************************************
- * Copyright 2025 by ams OSRAM AG                                            *
+ * Copyright 2025-2026 by ams OSRAM AG                                       *
  * All rights are reserved.                                                  *
  *                                                                           *
  * IMPORTANT - PLEASE READ CAREFULLY BEFORE COPYING, INSTALLING OR USING     *
@@ -38,7 +38,7 @@ caldb_tempmethod_t caldb_tempmethod_get();
 
 // Returns the number of triplets in the calibration database.
 int caldb_count();
-// Returns the calibration data for RGB triplet `tix` when driven with current `cur` (in A) at temperature `tempc` (in C). The data is returned as tristimulus vectors.
+// Returns the exact color point for RGB triplet `tix` when driven with current `cur` (in A) at temperature `tempc` (in C). The data is returned as tristimulus vectors.
 void caldb_get(int tix, float cur, float tempc, aomw_color_xyz3_t * triplet);
 
 

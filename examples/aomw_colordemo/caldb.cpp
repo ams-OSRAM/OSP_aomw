@@ -1,6 +1,6 @@
 // aomw_caldb.cpp - calibration data base
 /*****************************************************************************
- * Copyright 2025 by ams OSRAM AG                                            *
+ * Copyright 2025-2026 by ams OSRAM AG                                       *
  * All rights are reserved.                                                  *
  *                                                                           *
  * IMPORTANT - PLEASE READ CAREFULLY BEFORE COPYING, INSTALLING OR USING     *
@@ -111,7 +111,7 @@ int caldb_count() {
 
 
 /*!
-    @brief Returns the calibration data for RGB triplet `tix` when driven with
+    @brief Returns the exact color point for RGB triplet `tix` when driven with
            current `cur` at temperature `tempc`. The data is returned as 
            tristimulus vectors.
     @param tix

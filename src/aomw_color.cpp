@@ -1,6 +1,6 @@
 // aomw_color.cpp - color conversion, mixing and temperature corrections
 /*****************************************************************************
- * Copyright 2025 by ams OSRAM AG                                            *
+ * Copyright 2025-2026 by ams OSRAM AG                                       *
  * All rights are reserved.                                                  *
  *                                                                           *
  * IMPORTANT - PLEASE READ CAREFULLY BEFORE COPYING, INSTALLING OR USING     *
@@ -19,6 +19,7 @@
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.      *
  *****************************************************************************/
 #include <Arduino.h>     // constrain()
+#include <stdio.h>       // snprintf
 #include <aomw_color.h>  // own
 
 
@@ -46,7 +47,7 @@ static char aomw_color_buf[AOMW_COLOR_BUF_SIZE];
     @return String of the form "0.0000,0.0000,0.0000".
     @note   Only use one char* returning print function at a time.
 */
-const char * aomw_color_cxcyiv1_to_str( aomw_color_cxcyiv1_t * cxcyiv ) {
+const char * aomw_color_cxcyiv1_to_str( /*in*/ const aomw_color_cxcyiv1_t * cxcyiv ) {
   snprintf( aomw_color_buf, AOMW_COLOR_BUF_SIZE, "%.4f,%.4f,%.4f", cxcyiv->Cx, cxcyiv->Cy, cxcyiv->Iv );
   return aomw_color_buf;
 }
@@ -60,7 +61,7 @@ const char * aomw_color_cxcyiv1_to_str( aomw_color_cxcyiv1_t * cxcyiv ) {
     @return String of the form "R:0.0000,0.0000,0.0000 G:0.0000,0.0000,0.0000 B:0.0000,0.0000,0.0000".
     @note   Only use one char* returning print function at a time.
 */
-const char * aomw_color_cxcyiv3_to_str( aomw_color_cxcyiv3_t * cxcyiv3 ) {
+const char * aomw_color_cxcyiv3_to_str( /*in*/ const aomw_color_cxcyiv3_t * cxcyiv3 ) {
   snprintf( aomw_color_buf, AOMW_COLOR_BUF_SIZE, "R:%.4f,%.4f,%.4f G:%.4f,%.4f,%.4f B:%.4f,%.4f,%.4f", 
     cxcyiv3->r.Cx, cxcyiv3->r.Cy, cxcyiv3->r.Iv,
     cxcyiv3->g.Cx, cxcyiv3->g.Cy, cxcyiv3->g.Iv,
@@ -79,7 +80,7 @@ const char * aomw_color_cxcyiv3_to_str( aomw_color_cxcyiv3_t * cxcyiv3 ) {
     @return String of the form "0.0000,0.0000,0.0000".
     @note   Only use one char* returning print function at a time.
 */
-const char * aomw_color_xyz1_to_str( aomw_color_xyz1_t * xyz ) {
+const char * aomw_color_xyz1_to_str( /*in*/ const aomw_color_xyz1_t * xyz ) {
   snprintf( aomw_color_buf, AOMW_COLOR_BUF_SIZE, "%.4f,%.4f,%.4f", xyz->X, xyz->Y, xyz->Z );
   return aomw_color_buf;
 }
@@ -93,7 +94,7 @@ const char * aomw_color_xyz1_to_str( aomw_color_xyz1_t * xyz ) {
     @return String of the form "R:0.0000,0.0000,0.0000 G:0.0000,0.0000,0.0000 B:0.0000,0.0000,0.0000".
     @note   Only use one char* returning print function at a time.
 */
-const char * aomw_color_xyz3_to_str( aomw_color_xyz3_t * xyz3 ) {
+const char * aomw_color_xyz3_to_str( /*in*/ const aomw_color_xyz3_t * xyz3 ) {
   snprintf( aomw_color_buf, AOMW_COLOR_BUF_SIZE, "R:%.4f,%.4f,%.4f G:%.4f,%.4f,%.4f B:%.4f,%.4f,%.4f", 
     xyz3->r.X, xyz3->r.Y, xyz3->r.Z,
     xyz3->g.X, xyz3->g.Y, xyz3->g.Z,
@@ -111,7 +112,7 @@ const char * aomw_color_xyz3_to_str( aomw_color_xyz3_t * xyz3 ) {
     @return String of the form "0.0000,0.0000,0.0000".
     @note   Only use one char* returning print function at a time.
 */
-const char * aomw_color_mix_to_str( aomw_color_mix_t * mix ) {
+const char * aomw_color_mix_to_str( /*in*/ const aomw_color_mix_t * mix ) {
   snprintf( aomw_color_buf, AOMW_COLOR_BUF_SIZE, "%.4f,%.4f,%.4f", mix->r, mix->g, mix->b );
   return aomw_color_buf;
 }
@@ -125,7 +126,7 @@ const char * aomw_color_mix_to_str( aomw_color_mix_t * mix ) {
     @return String of the form "0x0000,0x0000,0x0000".
     @note   Only use one char* returning print function at a time.
 */
-const char * aomw_color_pwm_to_str( aomw_color_pwm_t * pwm ) {
+const char * aomw_color_pwm_to_str( /*in*/ const aomw_color_pwm_t * pwm ) {
   snprintf( aomw_color_buf, AOMW_COLOR_BUF_SIZE, "0x%04X,0x%04X,0x%04X", pwm->r, pwm->g, pwm->b );
   return aomw_color_buf;
 }
@@ -163,7 +164,7 @@ static inline float aomw_color_interpolate0(float x0, float y0, float x1, float 
     @note   See aomw_color_interpolate3() for triplet version.
     @note   See extras/aomw_color.drawio.png for color processing overview.
 */
-void aomw_color_interpolate1( float ilo, /*in*/ aomw_color_cxcyiv1_t * clo, float ihi, /*in*/ aomw_color_cxcyiv1_t * chi, float i, /*out*/ aomw_color_cxcyiv1_t * c) {
+void aomw_color_interpolate1( float ilo, /*in*/ const aomw_color_cxcyiv1_t * clo, float ihi, /*in*/ const aomw_color_cxcyiv1_t * chi, float i, /*out*/ aomw_color_cxcyiv1_t * c) {
   c->Cx= aomw_color_interpolate0( ilo, clo->Cx, ihi, chi->Cx, i);
   c->Cy= aomw_color_interpolate0( ilo, clo->Cy, ihi, chi->Cy, i);
   c->Iv= aomw_color_interpolate0( ilo, clo->Iv, ihi, chi->Iv, i);
@@ -191,7 +192,7 @@ void aomw_color_interpolate1( float ilo, /*in*/ aomw_color_cxcyiv1_t * clo, floa
     @note   See aomw_color_interpolate1() for single LED version.
     @note   See extras/aomw_color.drawio.png for color processing overview.
 */
-void aomw_color_interpolate3( float ilo, /*in*/ aomw_color_cxcyiv3_t * clo, float ihi, /*in*/ aomw_color_cxcyiv3_t * chi, float i, /*out*/ aomw_color_cxcyiv3_t * c) {
+void aomw_color_interpolate3( float ilo, /*in*/ const aomw_color_cxcyiv3_t * clo, float ihi, /*in*/ const aomw_color_cxcyiv3_t * chi, float i, /*out*/ aomw_color_cxcyiv3_t * c) {
   aomw_color_interpolate1(ilo, & clo->r, ihi, & chi->r, i, & c->r );
   aomw_color_interpolate1(ilo, & clo->g, ihi, & chi->g, i, & c->g );
   aomw_color_interpolate1(ilo, & clo->b, ihi, & chi->b, i, & c->b );
@@ -215,7 +216,7 @@ void aomw_color_interpolate3( float ilo, /*in*/ aomw_color_cxcyiv3_t * clo, floa
     @note   See aomw_color_poly_apply3() for triplet version.
     @note   See extras/aomw_color.drawio.png for color processing overview.
 */
-void aomw_color_poly_apply1( /*in/out*/ aomw_color_cxcyiv1_t * cxcyiv1, aomw_color_poly1_t *poly1, float dtemp) {
+void aomw_color_poly_apply1( /*in/out*/ aomw_color_cxcyiv1_t * cxcyiv1, /*in*/ const aomw_color_poly1_t *poly1, float dtemp) {
   cxcyiv1->Cx *= 1.0f + poly1->Cx.a*dtemp + poly1->Cx.b*dtemp*dtemp;
   cxcyiv1->Cy *= 1.0f + poly1->Cy.a*dtemp + poly1->Cy.b*dtemp*dtemp;
   cxcyiv1->Iv *= 1.0f + poly1->Iv.a*dtemp + poly1->Iv.b*dtemp*dtemp;
@@ -238,7 +239,7 @@ void aomw_color_poly_apply1( /*in/out*/ aomw_color_cxcyiv1_t * cxcyiv1, aomw_col
     @note   See aomw_color_poly_apply1() for single LED version.
     @note   See extras/aomw_color.drawio.png for color processing overview.
 */
-void aomw_color_poly_apply3( /*in/out*/ aomw_color_cxcyiv3_t * cxcyiv3, aomw_color_poly3_t *poly3, float dtemp) {
+void aomw_color_poly_apply3( /*in/out*/ aomw_color_cxcyiv3_t * cxcyiv3, /*in*/ const aomw_color_poly3_t *poly3, float dtemp) {
   aomw_color_poly_apply1( & cxcyiv3->r, & poly3->r, dtemp );
   aomw_color_poly_apply1( & cxcyiv3->g, & poly3->g, dtemp );
   aomw_color_poly_apply1( & cxcyiv3->b, & poly3->b, dtemp );
@@ -254,11 +255,11 @@ void aomw_color_poly_apply3( /*in/out*/ aomw_color_cxcyiv3_t * cxcyiv3, aomw_col
             output parameter returning the tristimulus X,Y,Z color point.
     @note   See extras/aomw_color.drawio.png for color processing overview.
 */
-void aomw_color_cxcyiv1_to_xyz1( /*in*/ aomw_color_cxcyiv1_t * cxcyiv1, /*out*/ aomw_color_xyz1_t * xyz1) {
+void aomw_color_cxcyiv1_to_xyz1( /*in*/ const aomw_color_cxcyiv1_t * cxcyiv1, /*out*/ aomw_color_xyz1_t * xyz1) {
   float f = cxcyiv1->Iv / cxcyiv1->Cy; // Cy!=0 should be part of store check
   xyz1->X = cxcyiv1->Cx * f;
   xyz1->Y = cxcyiv1->Iv;
-  xyz1->Z = (1 - cxcyiv1->Cx - cxcyiv1->Cy) * f;
+  xyz1->Z = (1.0f - cxcyiv1->Cx - cxcyiv1->Cy) * f;
 }
 
 
@@ -273,7 +274,7 @@ void aomw_color_cxcyiv1_to_xyz1( /*in*/ aomw_color_cxcyiv1_t * cxcyiv1, /*out*/ 
             for R, G and B.
     @note   See extras/aomw_color.drawio.png for color processing overview.
 */
-void aomw_color_cxcyiv3_to_xyz3(/*in*/ aomw_color_cxcyiv3_t * cxcyiv3, /*out*/ aomw_color_xyz3_t * xyz3) {
+void aomw_color_cxcyiv3_to_xyz3(/*in*/ const aomw_color_cxcyiv3_t * cxcyiv3, /*out*/ aomw_color_xyz3_t * xyz3) {
   aomw_color_cxcyiv1_to_xyz1( &cxcyiv3->r, &xyz3->r );
   aomw_color_cxcyiv1_to_xyz1( &cxcyiv3->g, &xyz3->g );
   aomw_color_cxcyiv1_to_xyz1( &cxcyiv3->b, &xyz3->b );
@@ -309,6 +310,9 @@ static float aomw_color_det(matrix3_t A) {
     @param  mix
             output parameter indicating the mixing ratios (duty cycles)
             for the R, G, and B of `source` to reach `target`.
+    @param  flags
+            combination of AOMW_COLOR_COMPUTEMIX_FLAGS_PRINT_XX will 
+            print intermediate results (matrices, determinants) to Serial.
     @note   Typically the source is calibrated using Cx,Cy,Iv. 
             As a preparation that must first be converted to X,Y,Z using 
             aomw_color_cxcyiv3_to_xyz3().
@@ -329,7 +333,7 @@ static float aomw_color_det(matrix3_t A) {
             triplet instance specific or triplet type generic.
     @note   See extras/aomw_color.drawio.png for color processing overview.
 */
-void aomw_color_computemix( /*in*/ aomw_color_xyz3_t * source, /*in*/ aomw_color_xyz1_t * target, /*out*/ aomw_color_mix_t * mix ) {
+void aomw_color_computemix( /*in*/ const aomw_color_xyz3_t * source, /*in*/ const aomw_color_xyz1_t * target, /*out*/ aomw_color_mix_t * mix, int flags ) {
   // https://en.wikipedia.org/wiki/CIE_1931_color_space: A useful application of the CIE XYZ color space is
   // that a mixture of two colors in some proportion lies on the straight line between those two colors.
 
@@ -365,6 +369,16 @@ void aomw_color_computemix( /*in*/ aomw_color_xyz3_t * source, /*in*/ aomw_color
   mix->r = detR/detA; // detA!=0 because r, g, and b form a triangle
   mix->g = detG/detA;
   mix->b = detB/detA;
+  
+  // Tracing prints as requested via flags
+  if( flags & AOMW_COLOR_COMPUTEMIX_FLAGS_PRINT_MA   ) { Serial.printf("MA=(%s;",aomw_color_xyz1_to_str(&mA[0])); Serial.printf("%s;",aomw_color_xyz1_to_str(&mA[1])); Serial.printf("%s)\n",aomw_color_xyz1_to_str(&mA[2])); }
+  if( flags & AOMW_COLOR_COMPUTEMIX_FLAGS_PRINT_DA   ) Serial.printf("DA=%2.4f\n", detA);
+  if( flags & AOMW_COLOR_COMPUTEMIX_FLAGS_PRINT_MR   ) { Serial.printf("MR=(%s;",aomw_color_xyz1_to_str(&mR[0])); Serial.printf("%s;",aomw_color_xyz1_to_str(&mR[1])); Serial.printf("%s)\n",aomw_color_xyz1_to_str(&mR[2])); }
+  if( flags & AOMW_COLOR_COMPUTEMIX_FLAGS_PRINT_DR   ) Serial.printf("DR=%2.4f\n", detR);
+  if( flags & AOMW_COLOR_COMPUTEMIX_FLAGS_PRINT_MG   ) { Serial.printf("MG=(%s;",aomw_color_xyz1_to_str(&mG[0])); Serial.printf("%s;",aomw_color_xyz1_to_str(&mG[1])); Serial.printf("%s)\n",aomw_color_xyz1_to_str(&mG[2])); }
+  if( flags & AOMW_COLOR_COMPUTEMIX_FLAGS_PRINT_DG   ) Serial.printf("DG=%2.4f\n", detG);
+  if( flags & AOMW_COLOR_COMPUTEMIX_FLAGS_PRINT_MB   ) { Serial.printf("MB=(%s;",aomw_color_xyz1_to_str(&mB[0])); Serial.printf("%s;",aomw_color_xyz1_to_str(&mB[1])); Serial.printf("%s)\n",aomw_color_xyz1_to_str(&mB[2])); }
+  if( flags & AOMW_COLOR_COMPUTEMIX_FLAGS_PRINT_DB   ) Serial.printf("DB=%2.4f\n", detB);
 }
 
 
@@ -390,7 +404,7 @@ void aomw_color_computemix( /*in*/ aomw_color_xyz3_t * source, /*in*/ aomw_color
             post-mixing-temperature-correction in between.
     @note   See extras/aomw_color.drawio.png for color processing overview.
 */
-bool aomw_color_mix_to_pwm( /*in*/ aomw_color_mix_t * mix, int pwmmax, /*out*/ aomw_color_pwm_t * pwm ) {
+bool aomw_color_mix_to_pwm( /*in*/ const aomw_color_mix_t * mix, int pwmmax, /*out*/ aomw_color_pwm_t * pwm ) {
   // Scaling and clipping of the mixing ratios
   pwm->r = constrain( pwmmax * mix->r, 0, pwmmax );
   pwm->g = constrain( pwmmax * mix->g, 0, pwmmax );

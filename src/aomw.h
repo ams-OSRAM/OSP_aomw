@@ -23,13 +23,15 @@
 
 
 // Identifies lib version
-#define AOMW_VERSION "1.1.0"
+#define AOMW_VERSION "1.2.0"
 
 
 // Include the (headers of the) modules of this app
 #include <aomw_as5600.h>
 #include <aomw_as6212.h>
 #include <aomw_sfh5721.h>
+#include <aomw_drv2605l.h>
+#include <aomw_as7100mi.h>
 #include <aomw_sseg.h>
 #include <aomw_iox4b4l.h>
 #include <aomw_topo.h>

@@ -1,6 +1,6 @@
 // aomw_colordemo.ino - uniform colors for real OSP chain (with varying temperature)
 /*****************************************************************************
- * Copyright 2025 by ams OSRAM AG                                            *
+ * Copyright 2025-2026 by ams OSRAM AG                                       *
  * All rights are reserved.                                                  *
  *                                                                           *
  * IMPORTANT - PLEASE READ CAREFULLY BEFORE COPYING, INSTALLING OR USING     *
@@ -61,8 +61,8 @@ Updated 450000 triplets
 */
 
 
-// This function is the work-horse: it gets the exact color point of `source` 
-// triplet `tix` at curret `cur` and triplet temperature `tempc`. Then it
+// This function is the work-horse: it gets the exact color point of source
+// triplet `tix` at current `cur` and triplet temperature `tempc`. Then it
 // computes the mixing ratio to reach target color `target`. Finally it clips
 // and maps the mixing ratio to PWM settings. 
 void compute_pwm(int tix, float cur, float tempc, aomw_color_xyz1_t * target,  aomw_color_pwm_t * pwm ) {
@@ -101,7 +101,7 @@ void compute_time(int loopcount) {
 
 
 // Lazy way to handle errors in this example
-#define CHECKRESULT(tele) do { if( result!=aoresult_ok ) { Serial.printf("ERROR in " tele ": %s\n", aoresult_to_str(result) ); return; } } while(0)
+#define CHECK_RESULT(tele) do { if( result!=aoresult_ok ) { Serial.printf("ERROR in " tele ": %s\n", aoresult_to_str(result) ); } } while(0)
 
 
 uint16_t           g_addr;
@@ -125,23 +125,23 @@ void setup() {
 
   // Init OSP chain
   aoresult_t result;
-  result= aoosp_exec_resetinit(    ); CHECKRESULT("resetinit");
-  result= aoosp_send_clrerror(0x000); CHECKRESULT("clrerror");
-  result= aoosp_send_goactive(0x000); CHECKRESULT("goactive");
+  result= aoosp_exec_resetinit(    ); CHECK_RESULT("resetinit");
+  result= aoosp_send_clrerror(0x000); CHECK_RESULT("clrerror");
+  result= aoosp_send_goactive(0x000); CHECK_RESULT("goactive");
 
   // Ensure all nodes are SAIDs
   for( uint16_t addr=0x001; addr<=aoosp_exec_resetinit_last(); addr++ ) {
     uint32_t id;
-    result= aoosp_send_identify(addr, &id ); CHECKRESULT("identity");
+    result= aoosp_send_identify(addr, &id ); CHECK_RESULT("identity");
     if( !AOOSP_IDENTIFY_IS_SAID(id) ) Serial.printf("ERROR %03X is not a SAID\n",addr);
   }
 
   // Drive all channels at 24 mA
   #define DRIVE_CURRENT (24E-3f)
   for( uint16_t addr=0x001; addr<=aoosp_exec_resetinit_last(); addr++ ) {
-    result= aoosp_send_setcurchn(addr, 0, AOOSP_CURCHN_CUR_DEFAULT, 3,3,3); CHECKRESULT("setcurchn0");
-    result= aoosp_send_setcurchn(addr, 1, AOOSP_CURCHN_CUR_DEFAULT, 4,4,4); CHECKRESULT("setcurchn1");
-    result= aoosp_send_setcurchn(addr, 2, AOOSP_CURCHN_CUR_DEFAULT, 4,4,4); CHECKRESULT("setcurchn2");
+    result= aoosp_send_setcurchn(addr, 0, AOOSP_CURCHN_CUR_DEFAULT, 3,3,3); CHECK_RESULT("setcurchn0");
+    result= aoosp_send_setcurchn(addr, 1, AOOSP_CURCHN_CUR_DEFAULT, 4,4,4); CHECK_RESULT("setcurchn1");
+    result= aoosp_send_setcurchn(addr, 2, AOOSP_CURCHN_CUR_DEFAULT, 4,4,4); CHECK_RESULT("setcurchn2");
   }
 
   // Pick a target color
@@ -159,7 +159,7 @@ void loop() {
 
   // Get SAID's temperature (as estimate for the temperature of its three triplets)
   uint8_t tempr;
-  result= aoosp_send_readtemp(g_addr, &tempr ); CHECKRESULT("readtemp");
+  result= aoosp_send_readtemp(g_addr, &tempr ); CHECK_RESULT("readtemp");
   // Convert from raw to degrees C
   int tempc= aoosp_prt_temp_said(tempr);
 
@@ -168,7 +168,7 @@ void loop() {
     aomw_color_pwm_t pwm;
     int tix= g_addr*3+chn; // Assume caldb matches g_addr/chn order [*]
     compute_pwm( tix, DRIVE_CURRENT, tempc, &g_target, &pwm); 
-    result= aoosp_send_setpwmchn( g_addr, chn, pwm.r, pwm.g, pwm.b); CHECKRESULT("setpwmchn");
+    result= aoosp_send_setpwmchn( g_addr, chn, pwm.r, pwm.g, pwm.b); CHECK_RESULT("setpwmchn");
     delayMicroseconds(50);
   }
 

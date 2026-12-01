@@ -34,12 +34,13 @@ a result, the color steps are quite coarse.
 
 HARDWARE
 The demo runs on the OSP32 board, no demo board needs to be attached, but 
-for better animation script rendering connect eg the SAIDbasic board.
+for better animation script rendering connect eg the SAIDbasic board either 
+in loopback or in bidir.
 In Arduino select board "ESP32S3 Dev Module".
 
 BEHAVIOR
 Depends on the animation script
-- blink: five LEDs on the SAIDbasic blink yellow and blue.
+- blink: four/five LEDs on the SAIDbasic blink yellow and blue.
 - walk: block move left to right, in the middle its half highlights
 
 OUTPUT

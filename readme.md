@@ -72,41 +72,6 @@ You can find them in the Arduino IDE via
   board. If there is, the demo configures the display and starts showing 
   increasing numbers.
 
-- **aomw_as6212** ([source](examples/aomw_as6212))  
-  This demo initializes an OSP chain, powers the I2C bridge in a SAID and checks 
-  whether there is an AS6212 temperature sensor - as on the SAIDsense board. 
-  If there is, the demo configures the sensor and starts reading and printing 
-  temperatures at a steady pace.
-
-- **aomw_sfh5721**  ([source](examples/aomw_sfh5721))  
-  This demo initializes an OSP chain, powers the I2C bridge in a SAID and 
-  checks whether there is a SFH5721 light sensor - as on the SAIDsense board. 
-  If there is, the demo configures the sensor and starts reading and printing 
-  light levels at a steady pace.
-
-- **aomw_as5600** ([source](examples/aomw_as5600))  
-  This demo initializes an OSP chain, powers the I2C bridge in a SAID and checks 
-  whether there is a AS5600 rotary sensor - as on the SAIDsense board. 
-  If there is, the demo configures the sensor and starts reading and printing 
-  angles at a steady pace.
-
-- **aomw_iox4b4l** ([source](examples/aomw_iox4b4l))  
-  This demo initializes an OSP chain, powers the I2C bridge in a SAID and 
-  checks whether there is a "selector". A selector is an I/O-expander (IOX),
-  an I2C device that exposes a set of GPIO pins, in the case of a selector
-  connected to 4 buttons and 4 indicator LEDs.
-  If the selector is found (there is on on the SAIDbasic board and one on 
-  the SAIDsense board), the demo plays a light show on the connected 
-  indicator LEDs, which can be interrupted by pressing a button connected 
-  to the IOX.
-
-- **aomw_eeprom** ([source](examples/aomw_eeprom))  
-  This demo initializes an OSP chain, powers the I2C bridge in a SAID
-  and checks whether there is an EEPROM. If so, reads and prints the
-  entire EEPROM contents, then modifies one row and then restores that.
-  It finalizes by doing a compare of the current EEPROM content with
-  the values read at the start.
-  
 - **aomw_tscript** ([source](examples/aomw_tscript))  
   This demo uses topo to initialize the OSP chain, then installs one of the
   animation scripts. The main program continuously loops over all script
@@ -128,6 +93,53 @@ You can find them in the Arduino IDE via
   temperatures. Note however, the supplied calibration data, although real, 
   is very unlikely to match the users' hardware.
 
+- **aomw_as7100mi** ([source](examples/aomw_as7100mi))  
+  This demo initializes an OSP chain, powers the I2C bridge in a SAID and checks 
+  whether there is an AS7100 optical force sensor - as on the SAIDtouch board. 
+  If there is, the demo configures the sensor and starts reading and printing 
+  force levels at a steady pace.
+
+- **aomw_sfh5721**  ([source](examples/aomw_sfh5721))  
+  This demo initializes an OSP chain, powers the I2C bridge in a SAID and 
+  checks whether there is a SFH5721 light sensor - as on the SAIDsense board. 
+  If there is, the demo configures the sensor and starts reading and printing 
+  light levels at a steady pace.
+
+- **aomw_as6212** ([source](examples/aomw_as6212))  
+  This demo initializes an OSP chain, powers the I2C bridge in a SAID and checks 
+  whether there is an AS6212 temperature sensor - as on the SAIDsense board. 
+  If there is, the demo configures the sensor and starts reading and printing 
+  temperatures at a steady pace.
+
+- **aomw_as5600** ([source](examples/aomw_as5600))  
+  This demo initializes an OSP chain, powers the I2C bridge in a SAID and checks 
+  whether there is a AS5600 rotary sensor - as on the SAIDsense board. 
+  If there is, the demo configures the sensor and starts reading and printing 
+  angles at a steady pace.
+
+- **aomw_iox4b4l** ([source](examples/aomw_iox4b4l))  
+  This demo initializes an OSP chain, powers the I2C bridge in a SAID and 
+  checks whether there is a "selector". A selector is an I/O-expander (IOX),
+  an I2C device that exposes a set of GPIO pins, in the case of a selector
+  connected to 4 buttons and 4 indicator LEDs.
+  If the selector is found (there is on on the SAIDbasic board and one on 
+  the SAIDsense board), the demo plays a light show on the connected 
+  indicator LEDs, which can be interrupted by pressing a button connected 
+  to the IOX.
+
+- **aomw_drv2605l** ([source](examples/aomw_drv2605l))  
+  This demo initializes an OSP chain, powers the I2C bridge in a SAID and 
+  checks whether there is a DRV2605L haptic driver. If there is, the demo 
+  configures the driver and starts buzzing 16 different wave forms at a 
+  steady pace of one per 5s.
+
+- **aomw_eeprom** ([source](examples/aomw_eeprom))  
+  This demo initializes an OSP chain, powers the I2C bridge in a SAID
+  and checks whether there is an EEPROM. If so, reads and prints the
+  entire EEPROM contents, then modifies one row and then restores that.
+  It finalizes by doing a compare of the current EEPROM content with
+  the values read at the start.
+
       
 ## Module architecture
 
@@ -139,8 +151,8 @@ are drivers for I2C devices via a SAID.
 
 ![Modules](extras/aomw-modules.drawio.png)
 
-- **aomw_topo** (`aomw_topo.cpp` and `aomw_topo.h`) builds and then 
-  provides the so-called "topology map", a data structure describing the 
+- **aomw_topo** ([`aomw_topo.cpp`](src/aomw_topo.cpp) and [`aomw_topo.h`](src/aomw_topo.h)) 
+  builds and then provides the so-called "topology map", a data structure describing the 
   attached OSP chain: how many OSP nodes, how many RGB triplets, how many 
   I2C bridges, plus to which OSP node each triplet or I2C bridge connects. 
   Building the map includes reset, init and a scan (identity, otp) of all 
@@ -158,8 +170,8 @@ are drivers for I2C devices via a SAID.
   command interpreter. This makes the topology map and the high level
   `aomw_topo_settriplet()` available through the serial interface.
   
-- **aomw_tscript** (`aomw_tscript.cpp` and `aomw_tscript.h`) implements an
-  interpreter that executes instructions describing an animation on an RGB 
+- **aomw_tscript** ([`aomw_tscript.cpp`](src/aomw_tscript.cpp) and [`aomw_tscript.h`](src/aomw_tscript.h)) 
+  implements an interpreter that executes instructions describing an animation on an RGB 
   strip. Typically those scripts are stored in an EEPROM, but the scripts can 
   also come from other sources, there is no dependency from `aomw_tscript` to 
   `aomw_eeprom`. This module uses `aomw_topo` to render the script so any
@@ -176,16 +188,16 @@ are drivers for I2C devices via a SAID.
   [aoapps_aniscript](https://github.com/ams-OSRAM/OSP_aoapps/tree/main/src/aoapps_aniscript.cpp)
   reads those EEPROMs and play the animation.
 
-- **aomw_flag** (`aomw_flag.cpp` and `aomw_flag.h`) is a module that can "paint"
-  one of its supported country flags (Dutch, European union) to the OSP chain. 
+- **aomw_flag** ([`aomw_flag.cpp`](src/aomw_flag.cpp) and [`aomw_flag.h`](src/aomw_flag.h)) 
+  is a module that can "paint" one of its supported country flags (Dutch, European union) to the OSP chain. 
   The flags are available by name and by index. This module uses `aomw_topo` 
   to render the flags on RGB modules.
   
   The app [aoapps_swflag](https://github.com/ams-OSRAM/OSP_aoapps/tree/main/src/aoapps_swflag.cpp)
   uses this module to paint a flag.
 
-- **aomw_color** (`aomw_color.cpp` and `aomw_color.h`) is a module that 
-  contains color data types and color conversion routines with the aim to
+- **aomw_color** ([`aomw_color.cpp`](src/aomw_color.cpp) and [`aomw_color.h`](src/aomw_color.h)) 
+  is a module that contains color data types and color conversion routines with the aim to
   realize uniform colors in an OSP chain irrespective of variations in 
   manufacturing (exact color point of an LED) and irrespective of local 
   temperature (differences). This module comes with two examples 
@@ -193,8 +205,34 @@ are drivers for I2C devices via a SAID.
   but it is not used in any real demo (because the calibration data does not 
   match "your" hardware).
 
-- **aomw_iox4b4l** (`aomw_iox4b4l.cpp` and `aomw_iox4b4l.h`) is a driver for 
-  a "selector" as is found on the SAIDbasic and SAIDsense board. A selector
+- **aomw_as7100mi** ([`aomw_as7100mi.cpp`](src/aomw_as7100mi.cpp) and [`aomw_as7100mi.h`](src/aomw_as7100mi.h)) 
+  is a driver for multiple AS7100 sensors for proximity and optical force sensing from ams-OSRAM.
+  It is a simple driver, providing a fixed configuration (but four settings can be overwritteb),
+  and a function to get the data (the received brightness).
+  The SAIDtouch board has three AS7100.
+
+- **aomw_sfh5721** ([`aomw_sfh5721.cpp`](src/aomw_sfh5721.cpp) and [`aomw_sfh5721.h`](src/aomw_sfh5721.h)) 
+  is a driver for an I2C based ambient light sensor (SFH 5721).
+  It is a simple driver; it does not support any configuration or 
+  channel selection, there is only a function to get the ambient lux level.
+  The SAIDsense board has an SFH5721.
+
+- **aomw_as6212** ([`aomw_as6212.cpp`](src/aomw_as6212.cpp) and [`aomw_as6212.h`](src/aomw_as6212.h)) 
+  is a driver for an I2C based temperature sensor (AS6212).
+  It is a simple driver; it does not support the thresholds, nor
+  the CONFIG fields AL, IM, POL, CF[]. In addition to a function to get 
+  the temperature the conversion rate can be controlled.
+  The SAIDsense board has an AS6212.
+
+- **aomw_as5600** ([`aomw_as5600.cpp`](src/aomw_as5600.cpp) and [`aomw_as5600.h`](src/aomw_as5600.h)) 
+  is a driver for an I2C based magnetic rotary sensor (AS5600).
+  It is a simple driver. Upon startup it configures the sensor for its 
+  (factory) default register settings. Furthermore there is a function
+  to read the (raw) angle and a function to read the magnetic force.
+  The SAIDsense board has an AS5600.
+
+- **aomw_iox4b4l** ([`aomw_iox4b4l.cpp`](src/aomw_iox4b4l.cpp) and [`aomw_iox4b4l.h`](src/aomw_iox4b4l.h)) 
+  is a driver for a "selector" as is found on the SAIDbasic and SAIDsense board. A selector
   is an I2C based I/O-expander with 4 of its GPIOs attached to an indicator LED, 
   and 4 of its GPIOs attached to a button.
 
@@ -206,39 +244,29 @@ are drivers for I2C devices via a SAID.
   uses the buttons of the selector to select which sensor is active
   (and it uses the indicator LEDs to indicate the currently selected sensor).
 
-- **aomw_eeprom** (`aomw_eeprom.cpp` and `aomw_eeprom.h`) is a driver for
-  I2C based EEPROMs (AT24C02C with 256 locations of 1 byte). The driver 
+- **aomw_drv2605l** ([`aomw_drv2605l.cpp`](src/aomw_drv2605l.cpp) and [`aomw_drv2605l.h`](src/aomw_drv2605l.h)) 
+  is a driver for an I2C based driver (TI DRV2605L) for haptic actuators.
+  This driver is currently at the bare minimum. It performs a setup, and
+  has a two API functions, "set waveid" and "plays a buzz".
+  The SAIDtouch board has a DRV2605L.
+
+- **aomw_eeprom** ([`aomw_eeprom.cpp`](src/aomw_eeprom.cpp) and [`aomw_eeprom.h`](src/aomw_eeprom.h)) 
+  is a driver for I2C based EEPROMs (AT24C02C with 256 locations of 1 byte). The driver 
   can read bytes from or write bytes to such an EEPROM. It also has a 
   compare feature and a presence check (test if an EEPROM is attached 
   to the I2C bus of a SAID).
 
-- **aomw_as5600** (`aomw_as5600.cpp` and `aomw_as5600.h`) 
-  is a driver for an I2C based magnetic rotary sensor (AS5600).
-  It is a simple driver. Upon startup it configures the sensor for its 
-  (factory) default register settings. Furthermore there is a function
-  to read the (raw) angle and a function to read the magnetic force.
-
-- **aomw_as6212** (`aomw_as6212.cpp` and `aomw_as6212.h`) 
-  is a driver for an I2C based temperature sensor (AS6212).
-  It is a simple driver; it does not support the thresholds, nor
-  the CONFIG fields AL, IM, POL, CF[]. In addition to a function to get 
-  the temperature the conversion rate can be controlled.
-
-- **aomw_sfh5721** (`aomw_sfh5721.cpp` and `aomw_sfh5721.h`) 
-  is a driver for an I2C based ambient light sensor (SFH 5721).
-  It is a simple driver; it does not support any configuration or 
-  channel selection, there is only a function to get the ambient lux level.
-
-- **aomw_sseg** (`aomw_sseg.cpp`, `aomw_sseg.i` and `aomw_sseg.h`) 
+- **aomw_sseg** ([`aomw_sseg.cpp`](src/aomw_sseg.cpp), [`aomw_sseg.i`](src/aomw_sseg.i) and [`aomw_sseg.h`](src/aomw_sseg.h)) 
   is a driver for a quad 7-segment display as found on SAIDsense board. It uses 
   four I2C based I/O-expanders (PCA9554) to drive the four 7-segment 
   display modules. It includes a font (`aomw_sseg.i`) for the entire ASCII 
   set (although some characters are hard to render on a 7-segment display). 
   This font comes from [Maarten Pennings' GitHub](https://github.com/maarten-pennings/SevenSegment-over-Serial/tree/main/font).
 
-Each module has its own header file, but the library has an overarching 
-header `aomw.h`, which includes the module headers. It is suggested that 
-users just include the overarching header.
+- **aomw** ([`aomw.cpp`](src/aomw.cpp) and [`aomw.h`](src/aomw.h)) 
+  Each module has its own header file, but the library has an overarching header `aoosp.h`,
+  which includes the module headers. It is suggested that users just include the overarching 
+  header. The `aomw.cpp` implements initialization of all modules.
 
 
 ## API
@@ -428,6 +456,99 @@ See section [Color computation](#color-computation) for details on
 the implementation.
 
 
+### aomw_as7100mi
+
+This module implements a driver for a
+[sensor for proximity and optical force sensing](https://ams-osram.com/products/sensor-solutions/optical-force-sensors/ams-as7100-integrated-optical-force-sensor).
+
+The AS7100 is an I2C device, three times present on the SAIDtouch board.
+
+This driver publishes a (C++) class; it may be instantiated multiple times, once for each physical sensor.
+
+First, the driver needs to be coupled to an I2C device:
+- Declare an instance of `aomw_as7100mi_t` for a physical sensor.
+- `aomw_as7100mi_present(addr)` checks if the AS7100 is 
+  on the bus of the OSP node `addr` (SAID with I2C bridge).
+- Class method `init(addr,daddr7)` couples the AS7100 with I2C address `daddr7`, attached to the OSP node with address `addr`, to the driver.
+- The macro `AOMW_AS7100MI_DADDR7_SAIDTOUCH` maps to the default I2C address of the AS7100 on the SAIDtouch board.
+  
+The `init` is a high-level API calling `begin`, `reset`, `conf` and `start`.
+
+- `data_avail()` returns is the sensor has data in its fifo.
+- `data_get()` removes the oldest entry from the fifo and returns it.
+
+
+### aomw_sfh5721
+
+This module implements a driver for an 
+[SFH5721 ambient light sensor](https://ams-osram.com/products/sensor-solutions/ambient-light-color-spectral-proximity-sensors/osram-chip-led-sfh-5721).
+
+The SFH5721 is an I2C sensor, present on the SAIDsense board.
+
+First, the driver needs to be coupled to an I2C device:
+
+- `aomw_sfh5721_present(addr)` checks if the SFH5721 is 
+  on the bus of the OSP node `addr` (SAID with I2C bridge).
+- `aomw_sfh5721_init(addr)` couples the SFH5721, attached to the OSP node with 
+  address `addr`, to the driver.
+  This driver is not multi-instance. It can only control one SFH5721.
+- The macro `AOMW_SFH5721_DADDR7_SAIDSENSE` maps to the I2C address of 
+  the SFH5721 on the SAIDsense board.
+  
+This is a simple driver, it has one "getter":
+
+- `aomw_sfh5721_als_get()` gets the ambient light measured by the sensor.
+
+
+### aomw_as6212
+
+This module implements a driver for an 
+[AS6212 temperature sensor](https://www.infineon.com/part/AS6212).
+
+The AS6212 is an I2C sensor, present on the SAIDsense board.
+
+First, the driver needs to be coupled to an I2C device:
+
+- `aomw_as6212_present(addr)` checks if the AS6212 is 
+  on the bus of the OSP node `addr` (SAID with I2C bridge).
+- `aomw_as6212_init(addr)` couples the AS6212, attached to the OSP node with 
+  address `addr`, to the driver.
+  This driver is not multi-instance. It can only control one AS6212.
+- The macro `AOMW_AS6212_DADDR7_SAIDSENSE` maps to the I2C address of 
+  the AS6212 on the SAIDsense board.
+  
+This is a simple driver, it allows only configuration of the conversion
+rate and has one "getters":
+
+- `aomw_as6212_temp_get()` gets the temperature measured by the sensor.
+- `aomw_as6212_convrate_set(...)`, `aomw_as6212_convrate_get()` sets and 
+   gets the conversion rate.
+
+
+### aomw_as5600
+
+This module implements a driver for an 
+[AS5600 magnetic rotary sensor](https://www.infineon.com/part/AS5600).
+
+The AS5600 is an I2C sensor, present on the SAIDsense board.
+
+First, the driver needs to be coupled to an I2C device:
+
+- `aomw_as5600_present(addr)` checks if the AS5600 is 
+  on the bus of the OSP node `addr` (SAID with I2C bridge).
+- `aomw_as5600_init(addr)` couples the AS5600, attached to the OSP node with 
+  address `addr`, to the driver.
+  This driver is not multi-instance. It can only control one AS5600.
+- The macro `AOMW_AS5600_DADDR7_SAIDSENSE` maps to the I2C address of 
+  the AS5600 on the SAIDsense board.
+  
+This is a simple driver, it allows no configuration of the sensor.
+It only has two "getters":
+
+- `aomw_as5600_angle_get()` gets the angle measured by the sensor.
+- `aomw_as5600_force_get()` gets the magnetic force measured by the sensor.
+
+
 ### aomw_iox4b4l
 
 This module implements a driver for a "selector".
@@ -474,6 +595,29 @@ To check the buttons on the selector:
   parameter; they denote one (or zero, or all) buttons.
 
 
+### aomw_drv2605l
+
+This module implements a driver for a
+[haptic actuator driver](https://www.ti.com/product/DRV2605L).
+
+The DRV2605L is an I2C device, present on the SAIDtouch board.
+
+First, the driver needs to be coupled to an I2C device:
+
+- `aomw_drv2605l_present(addr)` checks if the DRV2605L is 
+  on the bus of the OSP node `addr` (SAID with I2C bridge).
+- `aomw_drv2605l_init(addr)` couples the DRV2605L, attached to the OSP node with 
+  address `addr`, to the driver.
+  This driver is not multi-instance. It can only control one DRV2605L.
+- The macro `AOMW_DRV2605L_DADDR7` maps to the I2C address of 
+  the DRV2605L on the SAIDtouch board.
+  
+This is a simple driver, it has two commands:
+
+- `aomw_drv2605l_setwaveid(waveid)` sets the id of the waveform to play (choice of 100+ waveforms).
+- `aomw_drv2605l_go()` plays the waveform.
+
+
 ### aomw_eeprom
 
 This module implements a driver for an EEPROM memory.
@@ -498,77 +642,6 @@ The access functions have the I2C address as parameter
 - `aomw_eeprom_write(...)`   writes bytes to an I2C EEPROM.
 - `aomw_eeprom_compare(...)` reads bytes from an I2C EEPROM and compares them with a buffer.
 - `aomw_eeprom_present(...)` checks if an EEPROM is present on an I2C bus.
-
-
-### aomw_as5600
-
-This module implements a driver for an 
-[AS5600 magnetic rotary sensor](https://ams-osram.com/products/sensor-solutions/position-sensors/ams-as5600-position-sensor).
-
-The AS5600 is an I2C sensor, present on the SAIDsense board.
-
-First, the driver needs to be coupled to an I2C device:
-
-- `aomw_as5600_present(addr)` checks if the AS5600 is 
-  on the bus of the OSP node `addr` (SAID with I2C bridge).
-- `aomw_as5600_init(addr)` couples the AS5600, attached to the OSP node with 
-  address `addr`, to the driver.
-  This driver is not multi-instance. It can only control one AS5600.
-- The macro `AOMW_AS5600_DADDR7_SAIDSENSE` maps to the I2C address of 
-  the AS5600 on the SAIDsense board.
-  
-This is a simple driver, it allows no configuration of the sensor.
-It only has two "getters":
-
-- `aomw_as5600_angle_get()` gets the angle measured by the sensor.
-- `aomw_as5600_force_get()` gets the magnetic force measured by the sensor.
-
-
-### aomw_as6212
-
-This module implements a driver for an 
-[AS6212 temperature sensor](https://ams-osram.com/products/sensor-solutions/temperature-sensors/ams-as621x-temperature-sensors).
-
-The AS6212 is an I2C sensor, present on the SAIDsense board.
-
-First, the driver needs to be coupled to an I2C device:
-
-- `aomw_as6212_present(addr)` checks if the AS6212 is 
-  on the bus of the OSP node `addr` (SAID with I2C bridge).
-- `aomw_as6212_init(addr)` couples the AS6212, attached to the OSP node with 
-  address `addr`, to the driver.
-  This driver is not multi-instance. It can only control one AS6212.
-- The macro `AOMW_AS6212_DADDR7_SAIDSENSE` maps to the I2C address of 
-  the AS6212 on the SAIDsense board.
-  
-This is a simple driver, it allows only configuration of the conversion
-rate and has one "getters":
-
-- `aomw_as6212_temp_get()` gets the temperature measured by the sensor.
-- `aomw_as6212_convrate_set(...)`, `aomw_as6212_convrate_get()` sets and 
-   gets the conversion rate.
-
-
-### aomw_sfh5721
-
-This module implements a driver for an 
-[SFH5721 ambient light sensor](https://ams-osram.com/products/sensor-solutions/ambient-light-color-spectral-proximity-sensors/osram-chip-led-sfh-5721).
-
-The SFH5721 is an I2C sensor, present on the SAIDsense board.
-
-First, the driver needs to be coupled to an I2C device:
-
-- `aomw_sfh5721_present(addr)` checks if the SFH5721 is 
-  on the bus of the OSP node `addr` (SAID with I2C bridge).
-- `aomw_sfh5721_init(addr)` couples the SFH5721, attached to the OSP node with 
-  address `addr`, to the driver.
-  This driver is not multi-instance. It can only control one SFH5721.
-- The macro `AOMW_SFH5721_DADDR7_SAIDSENSE` maps to the I2C address of 
-  the SFH5721 on the SAIDsense board.
-  
-This is a simple driver, it has one "getter":
-
-- `aomw_sfh5721_als_get()` gets the ambient light measured by the sensor.
 
 
 ### aomw_sseg
@@ -619,7 +692,7 @@ example [`aomw_colordemo`](examples/aomw_colordemo).
 This flow computes the PWM settings for the red, green and blue LED of the 
 source triplet so that it emits the target color. 
 
-The example [`aomw_colordemo`](examples/aomw_colordemo) shows how a
+The _example_ [`aomw_colordemo`](examples/aomw_colordemo) shows how a
 calibration database (`caldb`) could be organized:
 
 - The array `caldb_colors[]` stores the color points per RGB triplet for two 
@@ -632,12 +705,12 @@ calibration database (`caldb`) could be organized:
 
 - The array `caldb_polys[]` stores the temperature dependencies (via a second 
   degree polynomial) per RGB triplet. This results in storing two float
-  polynomial coefficients (a,b) per color space component (Cx,Cy,Iv) for red, 
-  three for green and three for blue. This results in another 18 floats per 
-  triplet. The `aomw_colordemo` also shows a solution that uses one generic
-  polynomial instead of per triplet.
+  polynomial coefficients (a,b) per color space component (Cx,Cy,Iv), so six floats,
+  for red, another six for green and six for blue. This results in a second set 
+  of 18 floats per triplet. The `aomw_colordemo` also shows a solution that uses 
+  one generic polynomial instead of per triplet.
 
-- The next step is to use the actual triplet temperature, and polynomial
+- The next step is to use the actual temperature, and the polynomials
   to compute the temperature shift of the color points.
   
 - All these computations are in the `cxcyiv3` domain, the last abstraction
@@ -647,7 +720,7 @@ calibration database (`caldb`) could be organized:
 - The database exposes one function `void caldb_get(tix,current,tempc,*triplet)`,
   where `tix` is the triplet index, `cur` is the drive current, `tempc`
   the triplet temperature, and `triplet` is an output parameter returning 
-  the calibration parameters.
+  the exact color point for RGB triplet.
   
 - The calibration database could also expose the temperature correction 
   polynomials for a _post_ mixing temperature correction approach. See
@@ -715,6 +788,15 @@ it is "query-able".
 
 
 ## Version history _aomw_
+
+- **2026 December 1, 1.2.0**
+  - Added module `aomw_as7100mi` and example `aomw_as7100mi.ino` - I2C driver for AS7100 Proximity sensor for optical force sensing.
+  - Added module `aomw_drv2605l` and example `aomw_drv2605l.ino` - I2C driver for haptic actuator driver.
+  - `aomw_color_computemix()` now has flags, causing Serial.prints of intermediate results.
+  - Added `const` to many parameters of `aomw_color` fuctions.
+  - Changed `CHECK_RESULT` in `aomw_colordemo.ino`.
+  - Links in "Module architecture" section.
+  - Documentation updates to color module and demo.
 
 - **2026 June 24, 1.1.0**
   - Added `AOMW_SSEG_SEGx` to `aomw_sseg.h`; updated doc for `aomw_sseg_set()`.

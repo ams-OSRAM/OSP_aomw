@@ -1,6 +1,6 @@
 // aomw_color.h - color conversion, mixing and temperature corrections
 /*****************************************************************************
- * Copyright 2025 by ams OSRAM AG                                            *
+ * Copyright 2025-2026 by ams OSRAM AG                                       *
  * All rights are reserved.                                                  *
  *                                                                           *
  * IMPORTANT - PLEASE READ CAREFULLY BEFORE COPYING, INSTALLING OR USING     *
@@ -22,7 +22,7 @@
 #define _AOMW_COLOR_H_
 
 
-#include <stdint.h>
+#include <stdint.h> // uint16_t
 
 
 // === Calibration DB ========================================================
@@ -55,7 +55,7 @@ typedef struct aomw_color_cxcyiv1_s {
 
 
 // Converts a single Cx,Cy,Iv color point to a string of the form "0.0000,0.0000,0.0000"
-const char * aomw_color_cxcyiv1_to_str( aomw_color_cxcyiv1_t * cxcyiv );
+const char * aomw_color_cxcyiv1_to_str( /*in*/ const aomw_color_cxcyiv1_t * cxcyiv );
 
 
 /*!
@@ -71,7 +71,7 @@ typedef struct aomw_color_cxcyiv3_s {
 
 
 // Converts a triple Cx,Cy,Iv color point to a string of the form "R:0.0000,0.0000,0.0000 G:0.0000,0.0000,0.0000 B:0.0000,0.0000,0.0000"
-const char * aomw_color_cxcyiv3_to_str( aomw_color_cxcyiv3_t * cxcyiv3 );
+const char * aomw_color_cxcyiv3_to_str( /*in*/ const aomw_color_cxcyiv3_t * cxcyiv3 );
 
 
 // === Temperature correction ================================================
@@ -146,7 +146,7 @@ typedef struct aomw_color_xyz1_s {
 
 
 // Converts a single X,Y,Z color point to a string of the form "0.0000,0.0000,0.0000"
-const char * aomw_color_xyz1_to_str( aomw_color_xyz1_t * xyz );
+const char * aomw_color_xyz1_to_str( /*in*/ const aomw_color_xyz1_t * xyz );
 
 
 /*!
@@ -162,7 +162,7 @@ typedef struct aomw_color_xyz3_s {
 
 
 // Converts a triple X,Y,Z color point to a string of the form "R:0.0000,0.0000,0.0000 G:0.0000,0.0000,0.0000 B:0.0000,0.0000,0.0000"
-const char * aomw_color_xyz3_to_str( aomw_color_xyz3_t * xyz3 );
+const char * aomw_color_xyz3_to_str( /*in*/ const aomw_color_xyz3_t * xyz3 );
 
 
 // === Result ===============================================================
@@ -185,7 +185,7 @@ typedef struct aomw_color_mix_s {
 
 
 // Converts a mixing ratio to a string of the form "0.0000,0.0000,0.0000"
-const char * aomw_color_mix_to_str( aomw_color_mix_t * mix );
+const char * aomw_color_mix_to_str( /*in*/ const aomw_color_mix_t * mix );
 
 
 /*!
@@ -200,7 +200,7 @@ typedef struct aomw_color_pwm_s {
 
 
 // Converts a PWM setting to a string of the form "0x0000,0x0000,0x0000"
-const char * aomw_color_pwm_to_str( aomw_color_pwm_t * pwm );
+const char * aomw_color_pwm_to_str( /*in*/ const aomw_color_pwm_t * pwm );
 
 
 // ==========================================================================
@@ -209,35 +209,46 @@ const char * aomw_color_pwm_to_str( aomw_color_pwm_t * pwm );
 
 
 // Interpolate for a single LED, between color `clo` ("color lo" emitted at current `ilo`) and color `chi` ("color hi" emitted at current ihi) given an actual current i. Outputs the interpolated color via `c`.
-void aomw_color_interpolate1( float ilo, /*in*/ aomw_color_cxcyiv1_t * clo, float ihi, /*in*/ aomw_color_cxcyiv1_t * chi, float i, /*out*/ aomw_color_cxcyiv1_t * c);
+void aomw_color_interpolate1( float ilo, /*in*/ const aomw_color_cxcyiv1_t * clo, float ihi, /*in*/ const aomw_color_cxcyiv1_t * chi, float i, /*out*/ aomw_color_cxcyiv1_t * c);
 
 
 // Interpolate for an RGB triplet, between color `clo` ("color lo" emitted at current `ilo`) and color `chi` ("color hi" emitted at current ihi) given an actual current i. Outputs the interpolated color via `c`.
-void aomw_color_interpolate3( float ilo, /*in*/ aomw_color_cxcyiv3_t * clo, float ihi, /*in*/ aomw_color_cxcyiv3_t * chi, float i, /*out*/ aomw_color_cxcyiv3_t * c);
+void aomw_color_interpolate3( float ilo, /*in*/ const aomw_color_cxcyiv3_t * clo, float ihi, /*in*/ const aomw_color_cxcyiv3_t * chi, float i, /*out*/ aomw_color_cxcyiv3_t * c);
 
 
 // Applies the temperature corrections described in `poly1` to color `cxcyiv1`. Actual temperature is dtemp above reference temperature of poly1 (deg C).
-void aomw_color_poly_apply1( /*in/out*/ aomw_color_cxcyiv1_t * cxcyiv1, aomw_color_poly1_t *poly1, float dtemp);
+void aomw_color_poly_apply1( /*in/out*/ aomw_color_cxcyiv1_t * cxcyiv1, /*in*/ const aomw_color_poly1_t *poly1, float dtemp);
 
 
 // Applies the temperature corrections described in `poly3` to color `cxcyiv3`. Actual temperature is dtemp above reference temperature of poly1 (deg C).
-void aomw_color_poly_apply3( /*in/out*/ aomw_color_cxcyiv3_t * cxcyiv3, aomw_color_poly3_t *poly3, float dtemp);
+void aomw_color_poly_apply3( /*in/out*/ aomw_color_cxcyiv3_t * cxcyiv3, /*in*/ const aomw_color_poly3_t *poly3, float dtemp);
 
 
 // Converts a single Cx,Cy,Iv (calibrated) color point to a tristimulus X,Y,Z color point for computations.
-void aomw_color_cxcyiv1_to_xyz1( /*in*/ aomw_color_cxcyiv1_t * cxcyiv1, /*out*/ aomw_color_xyz1_t * xyz1);
+void aomw_color_cxcyiv1_to_xyz1( /*in*/ const aomw_color_cxcyiv1_t * cxcyiv1, /*out*/ aomw_color_xyz1_t * xyz1);
 
 
-// Converts a triple Cx,Cy,Iv (calibrated color point to a triple tristimulus X,Y,Z color point for computations.
-void aomw_color_cxcyiv3_to_xyz3(/*in*/ aomw_color_cxcyiv3_t * cxcyiv3, /*out*/ aomw_color_xyz3_t * xyz3);
+// Converts a triple Cx,Cy,Iv (calibrated) color point to a triple tristimulus X,Y,Z color point for computations.
+void aomw_color_cxcyiv3_to_xyz3(/*in*/ const aomw_color_cxcyiv3_t * cxcyiv3, /*out*/ aomw_color_xyz3_t * xyz3);
 
 
-// Given a `source` triplet with its X,Y,Z color points, computes their mixing ratio `mix` to reach color `target`.
-void aomw_color_computemix( aomw_color_xyz3_t * source, aomw_color_xyz1_t * target, aomw_color_mix_t * mix );
+// Given a `source` triplet with its X,Y,Z color points, computes their mixing ratio `mix` to reach color `target`. Use flags to print intermediate results.
+#define AOMW_COLOR_COMPUTEMIX_FLAGS_PRINT_MA   0x01 // Matrix
+#define AOMW_COLOR_COMPUTEMIX_FLAGS_PRINT_MR   0x02
+#define AOMW_COLOR_COMPUTEMIX_FLAGS_PRINT_MG   0x04
+#define AOMW_COLOR_COMPUTEMIX_FLAGS_PRINT_MB   0x08
+#define AOMW_COLOR_COMPUTEMIX_FLAGS_PRINT_MALL (AOMW_COLOR_COMPUTEMIX_FLAGS_PRINT_MA|AOMW_COLOR_COMPUTEMIX_FLAGS_PRINT_MR|AOMW_COLOR_COMPUTEMIX_FLAGS_PRINT_MG|AOMW_COLOR_COMPUTEMIX_FLAGS_PRINT_MB)
+#define AOMW_COLOR_COMPUTEMIX_FLAGS_PRINT_DA   0x10 // Determinant
+#define AOMW_COLOR_COMPUTEMIX_FLAGS_PRINT_DR   0x20 
+#define AOMW_COLOR_COMPUTEMIX_FLAGS_PRINT_DG   0x40
+#define AOMW_COLOR_COMPUTEMIX_FLAGS_PRINT_DB   0x80
+#define AOMW_COLOR_COMPUTEMIX_FLAGS_PRINT_DALL (AOMW_COLOR_COMPUTEMIX_FLAGS_PRINT_DA|AOMW_COLOR_COMPUTEMIX_FLAGS_PRINT_DR|AOMW_COLOR_COMPUTEMIX_FLAGS_PRINT_DG|AOMW_COLOR_COMPUTEMIX_FLAGS_PRINT_DB)
+#define AOMW_COLOR_COMPUTEMIX_FLAGS_PRINT_ALL  (AOMW_COLOR_COMPUTEMIX_FLAGS_PRINT_MALL|AOMW_COLOR_COMPUTEMIX_FLAGS_PRINT_DALL)
+void aomw_color_computemix( /*in*/ const aomw_color_xyz3_t * source, /*in*/ const aomw_color_xyz1_t * target, /*out*/ aomw_color_mix_t * mix, int flags=0 );
 
 
 // Maps a mixing ratio to a PWM setting [0..pwmmax]. Returns false if clipping was applied.
-bool aomw_color_mix_to_pwm( /*in*/ aomw_color_mix_t * mix, int pwmmax, /*out*/ aomw_color_pwm_t * pwm );
+bool aomw_color_mix_to_pwm( /*in*/ const aomw_color_mix_t * mix, int pwmmax, /*out*/ aomw_color_pwm_t * pwm );
 
 
 #endif
